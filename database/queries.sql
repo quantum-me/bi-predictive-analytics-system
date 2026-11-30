@@ -1,6 +1,6 @@
 -- ====================================================================
 -- Production Analytical SQL Queries
--- Demonstrating Advanced Analytics, Window Functions & Amazon BI Standards
+-- Demonstrating Advanced Analytics, Window Functions & BIPA Standards
 -- ====================================================================
 
 -- Query 1: Year-over-Year (YoY) Revenue Growth with Window Functions

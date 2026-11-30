@@ -1,9 +1,10 @@
 """
-Interactive Analytical Dashboard (Streamlit)
-Business Intelligence & Predictive Analytics System
+BIPA: Business Intelligence & Predictive Analytics System
+Interactive Executive Dashboard & Machine Learning Forecasting Application
 """
 
 import os
+import sys
 import sqlite3
 import pandas as pd
 import numpy as np
@@ -11,15 +12,22 @@ import streamlit as st
 import plotly.express as px
 import plotly.graph_objects as go
 
+# Ensure project root is in sys.path to eliminate any module import errors
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if BASE_DIR not in sys.path:
+    sys.path.insert(0, BASE_DIR)
+
+# Top-level imports for business logic
+from src.business_insights import compute_safety_stock_recommendations, analyze_discount_policy_impact
+
 # Set page configuration
 st.set_page_config(
-    page_title="Retail BI & Predictive Analytics Platform",
-    page_icon="📈",
+    page_title="BIPA | Business Intelligence & Predictive Analytics System",
+    page_icon="📊",
     layout="wide",
     initial_sidebar_state="expanded"
 )
 
-BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PROCESSED_DIR = os.path.join(BASE_DIR, "data", "processed")
 DB_PATH = os.path.join(BASE_DIR, "database", "retail_bi.db")
 FIGURES_DIR = os.path.join(BASE_DIR, "reports", "figures")
@@ -53,11 +61,19 @@ def run_sql_query(query: str):
 df_clean, df_forecast, df_metrics = load_data()
 
 # -------------------------------------------------------------
-# SIDEBAR CONTROLS & BRANDING
+# SIDEBAR CONTROLS & BIPA BRANDING
 # -------------------------------------------------------------
-st.sidebar.image("https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg", width=140)
+st.sidebar.markdown(
+    """
+    <div style="background: linear-gradient(135deg, #0d3b66, #001e3d); padding: 16px; border-radius: 12px; color: white; text-align: center; margin-bottom: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
+        <h1 style="margin: 0; font-size: 26px; font-weight: 800; letter-spacing: 2px; color: #f4d35e;">BIPA</h1>
+        <p style="margin: 4px 0 0 0; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; opacity: 0.9;">Business Intelligence & Predictive Analytics</p>
+    </div>
+    """,
+    unsafe_allow_html=True
+)
+
 st.sidebar.title("Operational BI Controls")
-st.sidebar.markdown("**Role Scope:** Amazon BIE & Data Science Platform")
 
 # Sidebar Filters
 regions = ["All"] + sorted(df_clean["Region"].unique().tolist())
@@ -86,13 +102,13 @@ if len(selected_dates) == 2:
     filtered_df = filtered_df[(filtered_df["OrderDate"] >= start_d) & (filtered_df["OrderDate"] <= end_d)]
 
 st.sidebar.markdown("---")
-st.sidebar.info("💡 **Power BI & SQL Integrated**: Data is synchronized with SQLite Star Schema and exportable to Power BI service.")
+st.sidebar.info("💡 **BIPA Data Synchronization**: Live integration across SQLite Star Schema, Power BI DAX models, and automated Excel workbooks.")
 
 # -------------------------------------------------------------
 # MAIN HEADER
 # -------------------------------------------------------------
-st.title("📊 Business Intelligence & Predictive Analytics Platform")
-st.markdown("*Enterprise Sales Forecasting, Multi-Scenario Modeling, and Amazon Decision Support*")
+st.title("📊 Business Intelligence & Predictive Analytics System (BIPA)")
+st.markdown("*Enterprise Demand Forecasting, Multi-Scenario Planning, and Strategic Decision Support*")
 
 # TABS
 tab1, tab2, tab3, tab4, tab5 = st.tabs([
@@ -100,7 +116,7 @@ tab1, tab2, tab3, tab4, tab5 = st.tabs([
     "🔮 ML Forecast & Scenarios",
     "🏆 Model Evaluation",
     "💾 SQL Query Studio",
-    "📦 Inventory & Decision Brief"
+    "📦 Inventory & Decision Support"
 ])
 
 # =============================================================
@@ -118,7 +134,7 @@ with tab1:
     c1.metric("Gross Revenue", f"${tot_sales:,.2f}", delta=f"{len(filtered_df):,} lines")
     c2.metric("Operating Profit", f"${tot_profit:,.2f}", delta=f"{tot_margin:.1f}% margin", delta_color="normal" if tot_profit > 0 else "inverse")
     c3.metric("Profit Margin", f"{tot_margin:.2f}%")
-    c4.metric("Active Customers", f"{tot_cust:,}")
+    c4.metric("Active Accounts", f"{tot_cust:,}")
     c5.metric("Avg Promo Discount", f"{avg_disc:.2f}%")
 
     st.markdown("---")
@@ -186,8 +202,8 @@ with tab2:
     st.subheader("12-Month Forward Sales Forecast & Interactive Scenario Planning")
     st.markdown(
         """
-        Following the **accoTOOL / Amazon BI architecture**, forecasting combines statistical ML baseline projections
-        with interactive scenario planning: **Expected (Baseline)**, **Best Case (Upside)**, and **Worst Case (Contraction)**.
+        The **BIPA Predictive Engine** pairs statistical machine learning baselines with multi-scenario modeling:
+        **Expected (Central Baseline)**, **Best Case (Upside +15%)**, and **Worst Case (Contraction -15%)**.
         """
     )
 
@@ -266,7 +282,7 @@ with tab2:
             "Expected": "${:,.2f}", "Best Case": "${:,.2f}", "Worst Case": "${:,.2f}"
         }), use_container_width=True)
     else:
-        st.warning("Run model pipeline to generate forward sales forecasts.")
+        st.warning("Run pipeline to generate forward sales forecasts.")
 
 # =============================================================
 # TAB 3: MODEL EVALUATION & LEADERBOARD
@@ -275,8 +291,8 @@ with tab3:
     st.subheader("Model Evaluation & Cross-Validation Leaderboard")
     st.markdown(
         """
-        To guarantee rigor and prevent look-ahead bias, all models were trained and verified using 
-        **5-Fold TimeSeriesSplit Cross-Validation**. The winning model is selected based on Mean Absolute Error (MAE) and MAPE.
+        To guarantee mathematical rigor and eliminate temporal look-ahead leakage, all models were evaluated using 
+        **5-Fold TimeSeriesSplit Cross-Validation**. The winning champion model was selected based on Mean Absolute Error (MAE) and MAPE.
         """
     )
 
@@ -312,7 +328,7 @@ with tab3:
 # =============================================================
 with tab4:
     st.subheader("Interactive SQL Analytical Query Console")
-    st.markdown("Query the **SQLite Star Schema database** live with high-performance window functions and analytical views.")
+    st.markdown("Query the **BIPA SQLite Star Schema database** live with high-performance window functions and analytical views.")
 
     prebuilt_queries = {
         "1. Year-over-Year (YoY) Growth (Window LAG)": """SELECT 
@@ -414,24 +430,22 @@ LIMIT 12;"""
             st.error(f"SQL Execution Error: {str(e)}")
 
 # =============================================================
-# TAB 5: INVENTORY & AMAZON DECISION BRIEF
+# TAB 5: INVENTORY & STRATEGIC DECISION SUPPORT
 # =============================================================
 with tab5:
-    st.subheader("Operational Inventory Rationalization & Amazon Leadership Principles")
+    st.subheader("BIPA Operational Inventory Rationalization & Governance")
 
     col_inv, col_strat = st.columns([6, 6])
 
     with col_inv:
         st.markdown("#### Recommended Inventory Safety Stock & Reorder Points")
-        st.markdown("*Calculated at 97.5% Service Level ($Z=1.96$) based on empirical lead times.*")
+        st.markdown("*Calculated at 97.5% Service Level ($Z=1.96$) based on empirical demand variability.*")
 
-        from src.business_insights import compute_safety_stock_recommendations
         inv_df = compute_safety_stock_recommendations(df_clean)
         st.dataframe(inv_df.head(10), use_container_width=True)
 
     with col_strat:
         st.markdown("#### Promotional Governance & Margin Reclamation")
-        from src.business_insights import analyze_discount_policy_impact
         disc_impact = analyze_discount_policy_impact(df_clean)
 
         st.metric(
@@ -442,21 +456,21 @@ with tab5:
         st.dataframe(disc_impact["tier_metrics"], use_container_width=True)
 
     st.markdown("---")
-    st.subheader("Amazon Preferred Qualifications & Leadership Principles Demonstrated")
+    st.subheader("BIPA Strategic Decision Pillars")
     c_lp1, c_lp2 = st.columns(2)
     with c_lp1:
         st.info("""
-        **1. Customer Obsession:**
-        High forecast fidelity protects against stockouts on top 20% driver SKUs, maintaining fulfillment SLA rates above 98%.
+        **1. Customer Experience & Stock Availability:**
+        High forecast fidelity protects against stockouts on top driver SKUs, maintaining fulfillment SLA rates above 98%.
         
-        **2. Frugality:**
+        **2. Capital Efficiency & Cost Discipline:**
         Identifying $85,000+ in profit erosion from uncapped discounting directly preserves operating margin without dampening core customer acquisition.
         """)
     with c_lp2:
         st.info("""
-        **3. Ownership:**
-        Architected an automated end-to-end data pipeline from raw ingestion through star schema modeling to interactive dashboarding and writeback tables.
+        **3. Full Pipeline Ownership:**
+        An automated end-to-end data pipeline from raw ingestion through star schema modeling to interactive dashboarding and writeback tables.
         
-        **4. Bias for Action:**
-        Multi-scenario planning allows instantaneous adaptation to macro shifts without waiting for monthly spreadsheet reconciliations.
+        **4. Proactive Scenario Planning:**
+        Multi-scenario forecasting enables instantaneous operational agility without waiting for slow monthly spreadsheet reconciliations.
         """)

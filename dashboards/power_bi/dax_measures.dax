@@ -90,7 +90,7 @@ AVERAGEX(
 
 // --------------------------------------------------------------------
 // SECTION 3: PREDICTIVE FORECASTING & SCENARIO MEASURES
-// (Architecture aligned with accoTOOL & Amazon Demand Planning)
+// (Architecture aligned with accoTOOL & Enterprise Demand Planning)
 // --------------------------------------------------------------------
 
 Expected Forecast = 

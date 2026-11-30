@@ -1,6 +1,6 @@
 # Executive Business Decision Support Brief
-**To:** Retail Executive Leadership & Amazon Operations Directorate  
-**From:** Business Intelligence & Predictive Analytics System  
+**To:** Executive Leadership & Supply Chain Operations Directorate  
+**From:** Business Intelligence & Predictive Analytics System (BIPA)  
 **Subject:** 12-Month Sales Forecasting, Inventory Rationalization & Margin Optimization  
 
 ---
@@ -56,13 +56,13 @@ Discount tier analysis demonstrates severe profit erosion once discounts surpass
 
 ---
 
-## 4. Decision Support Pillar 3: Amazon Leadership Principles in Practice
+## 4. Decision Support Pillar 3: BIPA Strategic Principles in Practice
 
-1. **Customer Obsession:**
+1. **Customer Experience & Stock Reliability:**
    - Accurate time-series forecasting guarantees high-demand SKUs remain in stock, minimizing customer backorders and canceled orders.
-2. **Ownership:**
+2. **Full Pipeline Ownership:**
    - Instead of treating forecasts as passive observations, the system generates actionable inventory reorder triggers and discount boundary guardrails.
-3. **Frugality:**
+3. **Capital Efficiency & Cost Discipline:**
    - Capping margin-dilutive discounts and optimizing safety stock frees up working capital and slashes warehouse holding costs.
-4. **Bias for Action & Deliver Results:**
+4. **Agile Bias for Action:**
    - Automated end-to-end Python + SQL + Power BI pipeline updates weekly, feeding operational managers immediate visibility via interactive dashboards.

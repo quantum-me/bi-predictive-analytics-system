@@ -1,5 +1,5 @@
-# Business Intelligence & Predictive Analytics System
-### Enterprise Retail Sales Forecasting, Star Schema SQL Modeling, Machine Learning & Executive Decision Support
+# BIPA: Business Intelligence & Predictive Analytics System
+### Enterprise Sales Forecasting, Star Schema SQL Modeling, Machine Learning & Strategic Decision Support
 
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 [![Pandas](https://img.shields.io/badge/Pandas-2.2%2B-150458.svg)](https://pandas.pydata.org/)
@@ -13,16 +13,16 @@
 
 ## 📌 Executive Overview
 
-In enterprise retail and e-commerce environments (such as **Amazon Consumer, Fulfillment, and Marketplace Operations**), forecasting customer demand and optimizing gross margins requires bridging the gap between raw data engineering, statistical modeling, and operational decision-making. 
+In enterprise retail and e-commerce supply chains, forecasting customer demand and defending operating margins requires bridging the gap between raw transactional data, statistical modeling, and operational execution.
 
-This repository implements a production-grade **Business Intelligence & Predictive Analytics System** built upon real-world transactional data ($2.3M+ gross revenue, 9,994 orders, 4 years). 
+**BIPA (Business Intelligence & Predictive Analytics System)** is a production-grade analytics platform built upon real-world transactional data ($2.3M+ gross revenue, 9,994 orders, 4 years). 
 
-Inspired by modern forecasting and writeback architectures (such as [accoTOOL's Power BI Sales Forecasting Framework](https://www.accotool.com/blog/how-to-use-power-bi-for-sales-forecasting)), this system:
+Inspired by modern enterprise forecasting and writeback architectures (such as [accoTOOL's Power BI Sales Forecasting Framework](https://www.accotool.com/blog/how-to-use-power-bi-for-sales-forecasting)), BIPA:
 1. **Automates ETL & Star Schema modeling** with Python and SQL.
 2. **Trains and benchmarks multiple Machine Learning models** using temporal forward-chaining cross-validation (`TimeSeriesSplit`) to prevent look-ahead data leakage.
 3. **Projects 12-month forward forecasts across 3 strategic scenarios** (*Expected Baseline*, *Best-Case +15%*, *Worst-Case -15%*).
 4. **Delivers interactive business intelligence** via a **Streamlit Web Application**, a stylized **Excel Executive Workbook**, and a **Power BI enterprise deployment package** complete with a 20+ DAX measure library.
-5. **Drives concrete business decisions** aligned with **Amazon Leadership Principles** (Safety Stock reorder points, promotional loss-leader mitigation, and fulfillment SLA optimization).
+5. **Drives concrete operational decisions** (Safety Stock reorder points, promotional loss-leader mitigation, and fulfillment SLA optimization).
 
 ---
 
@@ -64,14 +64,14 @@ Inspired by modern forecasting and writeback architectures (such as [accoTOOL's 
 [ Streamlit Web App ]    [ Power BI Model ]       [ Excel Workbook ]       [ Decision Brief ]
 ├── Live Slicers         ├── Star Schema Model    ├── Executive Sheet      ├── Safety Stock (ROP)
 ├── Scenario Slider      ├── 20+ DAX Library      ├── Dynamic Formulas     ├── Discount Governance
-└── SQL Query Studio     └── Writeback Guide      └── Leaderboard Tab      └── Amazon LPs Alignment
+└── SQL Query Studio     └── Writeback Guide      └── Leaderboard Tab      └── BIPA Strategic Pillars
 ```
 
 ---
 
 ## 🛠️ Technology Stack & Core Competencies
 
-| Technology | Role in System | Amazon Preferred Qualification Alignment |
+| Technology | Role in System | Enterprise Competency Alignment |
 | :--- | :--- | :--- |
 | **Python 3.10+** | Core orchestrator, data pipelines, automated testing | Advanced Python scripting, OOP, modular architecture |
 | **Pandas & NumPy** | Ingestion, cleaning, feature engineering, matrix math | High-performance ETL, vectorization, time-series aggregation |
@@ -117,9 +117,9 @@ bi-predictive-analytics-system/
 │   ├── feature_engineering.py             # Monthly aggregation, lags, rolling stats, cyclical encoding
 │   ├── model_training.py                  # 5-fold TimeSeriesSplit CV, metrics calculation, feature importance
 │   ├── forecast_engine.py                 # Multi-horizon scenario projections & category decomposition
-│   └── business_insights.py               # Inventory safety stocks, ROPs, and Amazon executive brief
+│   └── business_insights.py               # Inventory safety stocks, ROPs, and BIPA decision brief
 ├── dashboards/
-│   ├── app.py                             # Interactive Streamlit Web Dashboard
+│   ├── app.py                             # Interactive Streamlit Web Dashboard (BIPA Platform)
 │   ├── power_bi/
 │   │   ├── POWER_BI_GUIDE.md              # Visual-by-visual Power BI build guide
 │   │   ├── dax_measures.dax               # Complete library of 20+ DAX measures
@@ -235,17 +235,17 @@ $$\text{Reorder Point (ROP)} = (\bar{d} \times L) + \text{Safety Stock}$$
 
 ---
 
-## 🎖️ Amazon Leadership Principles Alignment
+## 🎖️ BIPA Strategic Decision Pillars
 
-- **Customer Obsession:** Maintaining 97.5% service level safety stocks ensures high-demand SKUs never experience stockouts during Q4 peak promotional surges.
-- **Ownership:** Replaced static reports with an automated, end-to-end data pipeline with writeback capability directly to the SQL database.
-- **Frugality:** Eliminates margin-destroying discounts (>20%) and avoids excessive warehouse carrying costs through precise reorder calculations.
-- **Bias for Action:** Multi-scenario planning empowers logistics and regional directors to make rapid purchasing decisions without waiting for monthly manual spreadsheets.
+- **Customer Experience & Stock Reliability:** Maintaining 97.5% service level safety stocks ensures high-demand SKUs never experience stockouts during peak promotional surges.
+- **Full Operational Ownership:** Replaced static reports with an automated, end-to-end data pipeline with writeback capability directly to the SQL database.
+- **Capital Efficiency & Cost Discipline:** Eliminates margin-destroying discounts (>20%) and avoids excessive warehouse carrying costs through precise reorder calculations.
+- **Proactive Scenario Agility:** Multi-scenario planning empowers logistics and regional directors to make rapid purchasing decisions without waiting for monthly manual spreadsheets.
 
 ---
 
 ## 📄 License & Attribution
 
-- Built as an enterprise demonstration of **Amazon Business Intelligence Engineer (BIE) & Data Science** qualifications.
+- **BIPA Platform** — Business Intelligence & Predictive Analytics System.
 - Dataset: Public Retail Superstore Sales.
-- Author: **[quantum-me](https://github.com/quantum-me)**.
+- Author & Maintainer: **[quantum-me](https://github.com/quantum-me)**.

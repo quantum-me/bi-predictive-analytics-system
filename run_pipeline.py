@@ -82,7 +82,7 @@ def run_full_pipeline():
     print(f"      [OK] Generated {len(forecast_df)} forecast scenario data points and wrote back to SQL.")
 
     # Step 8: Excel Model & Business Decision Brief
-    print("\n[8/8] Generating Excel Analytical Workbook & Amazon Decision Brief...")
+    print("\n[8/8] Generating Excel Analytical Workbook & BIPA Decision Brief...")
     excel_path = create_excel_model()
     inv_df = compute_safety_stock_recommendations(clean_df)
     disc_analysis = analyze_discount_policy_impact(clean_df)

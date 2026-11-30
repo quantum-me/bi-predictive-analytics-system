@@ -29,8 +29,8 @@
 
 ---
 
-## 3. Diagnostic Insights & Amazon Leadership Principles
+## 3. Diagnostic Insights & BIPA Strategic Principles
 
-- **Customer Obsession & Inventory Readiness:** Reliable forecast accuracy (low MAPE) avoids stockouts during peak Q4 promotional surges while minimizing working capital tied in excess safety stock.
-- **Frugality:** Accurate multi-scenario projections allow regional logistics teams to pre-position freight using slower, more economical ground shipping rather than high-cost air freight.
-- **Bias for Action:** Automated re-training pipeline allows monthly model updates as fresh settlement data lands in SQL tables.
+- **Customer Service Excellence & Stock Readiness:** Reliable forecast accuracy (low MAPE) avoids stockouts during peak promotional surges while minimizing working capital tied in excess safety stock.
+- **Frugality & Cost Discipline:** Accurate multi-scenario projections allow regional logistics teams to pre-position freight using slower, more economical ground shipping rather than high-cost air freight.
+- **Continuous Pipeline Agility:** Automated re-training pipeline allows monthly model updates as fresh settlement data lands in SQL tables.

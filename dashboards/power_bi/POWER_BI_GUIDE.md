@@ -145,7 +145,7 @@ Mark `dim_date` as a **Date Table**:
 
 ---
 
-## 6. Aligning with accoTOOL & Amazon BIE Principles
+## 6. Aligning with accoTOOL & Enterprise BIPA Principles
 
 - **Single Slicer Scenario Comparison:** Rather than maintaining 3 disconnected forecast files, scenarios live in the same fact table differentiated by the `Scenario` tag.
 - **Accuracy Tracking:** Comparing actual sales against the recorded snapshot of previous forecasts yields a continuous MAPE audit trail.
