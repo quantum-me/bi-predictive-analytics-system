@@ -1,0 +1,73 @@
+ForecastDate,YearMonth,ModelName,Scenario,Category,PredictedSales,LowerBoundSales,UpperBoundSales,ConfidenceInterval
+2018-01-01,2018-01,ExtraTrees,Expected,All Categories,25485.3,22936.77,28033.83,0.9
+2018-01-01,2018-01,ExtraTrees,Expected,Technology,9302.13,8371.92,10232.34,0.9
+2018-01-01,2018-01,ExtraTrees,Expected,Furniture,8231.75,7408.57,9054.93,0.9
+2018-01-01,2018-01,ExtraTrees,Expected,Office Supplies,7951.41,7156.27,8746.55,0.9
+2018-01-01,2018-01,ExtraTrees,Best Case,All Categories,29308.1,26377.29,32238.91,0.9
+2018-01-01,2018-01,ExtraTrees,Best Case,Technology,10697.46,9627.71,11767.21,0.9
+2018-01-01,2018-01,ExtraTrees,Best Case,Furniture,9466.52,8519.87,10413.17,0.9
+2018-01-01,2018-01,ExtraTrees,Best Case,Office Supplies,9144.13,8229.72,10058.54,0.9
+2018-01-01,2018-01,ExtraTrees,Worst Case,All Categories,21662.51,19496.26,23828.76,0.9
+2018-01-01,2018-01,ExtraTrees,Worst Case,Technology,7906.82,7116.14,8697.5,0.9
+2018-01-01,2018-01,ExtraTrees,Worst Case,Furniture,6996.99,6297.29,7696.69,0.9
+2018-01-01,2018-01,ExtraTrees,Worst Case,Office Supplies,6758.7,6082.83,7434.57,0.9
+2018-02-01,2018-02,ExtraTrees,Expected,All Categories,22639.76,20375.78,24903.74,0.9
+2018-02-01,2018-02,ExtraTrees,Expected,Technology,8263.51,7437.16,9089.86,0.9
+2018-02-01,2018-02,ExtraTrees,Expected,Furniture,7312.64,6581.38,8043.9,0.9
+2018-02-01,2018-02,ExtraTrees,Expected,Office Supplies,7063.61,6357.25,7769.97,0.9
+2018-02-01,2018-02,ExtraTrees,Best Case,All Categories,26035.73,23432.16,28639.3,0.9
+2018-02-01,2018-02,ExtraTrees,Best Case,Technology,9503.04,8552.74,10453.34,0.9
+2018-02-01,2018-02,ExtraTrees,Best Case,Furniture,8409.54,7568.59,9250.49,0.9
+2018-02-01,2018-02,ExtraTrees,Best Case,Office Supplies,8123.15,7310.84,8935.47,0.9
+2018-02-01,2018-02,ExtraTrees,Worst Case,All Categories,19243.8,17319.42,21168.18,0.9
+2018-02-01,2018-02,ExtraTrees,Worst Case,Technology,7023.99,6321.59,7726.39,0.9
+2018-02-01,2018-02,ExtraTrees,Worst Case,Furniture,6215.75,5594.18,6837.33,0.9
+2018-02-01,2018-02,ExtraTrees,Worst Case,Office Supplies,6004.07,5403.66,6604.48,0.9
+2018-03-01,2018-03,ExtraTrees,Expected,All Categories,48783.93,43905.54,53662.32,0.9
+2018-03-01,2018-03,ExtraTrees,Expected,Technology,17806.13,16025.52,19586.74,0.9
+2018-03-01,2018-03,ExtraTrees,Expected,Furniture,15757.21,14181.49,17332.93,0.9
+2018-03-01,2018-03,ExtraTrees,Expected,Office Supplies,15220.59,13698.53,16742.65,0.9
+2018-03-01,2018-03,ExtraTrees,Best Case,All Categories,56101.52,50491.37,61711.67,0.9
+2018-03-01,2018-03,ExtraTrees,Best Case,Technology,20477.05,18429.35,22524.76,0.9
+2018-03-01,2018-03,ExtraTrees,Best Case,Furniture,18120.79,16308.71,19932.87,0.9
+2018-03-01,2018-03,ExtraTrees,Best Case,Office Supplies,17503.67,15753.3,19254.04,0.9
+2018-03-01,2018-03,ExtraTrees,Worst Case,All Categories,41466.34,37319.71,45612.97,0.9
+2018-03-01,2018-03,ExtraTrees,Worst Case,Technology,15135.21,13621.69,16648.73,0.9
+2018-03-01,2018-03,ExtraTrees,Worst Case,Furniture,13393.63,12054.27,14732.99,0.9
+2018-03-01,2018-03,ExtraTrees,Worst Case,Office Supplies,12937.5,11643.75,14231.25,0.9
+2018-04-01,2018-04,ExtraTrees,Expected,All Categories,40067.19,36060.47,44073.91,0.9
+2018-04-01,2018-04,ExtraTrees,Expected,Technology,14624.52,13162.07,16086.97,0.9
+2018-04-01,2018-04,ExtraTrees,Expected,Furniture,12941.7,11647.53,14235.87,0.9
+2018-04-01,2018-04,ExtraTrees,Expected,Office Supplies,12500.96,11250.86,13751.06,0.9
+2018-04-01,2018-04,ExtraTrees,Best Case,All Categories,46077.26,41469.53,50684.99,0.9
+2018-04-01,2018-04,ExtraTrees,Best Case,Technology,16818.2,15136.38,18500.02,0.9
+2018-04-01,2018-04,ExtraTrees,Best Case,Furniture,14882.95,13394.66,16371.25,0.9
+2018-04-01,2018-04,ExtraTrees,Best Case,Office Supplies,14376.11,12938.5,15813.72,0.9
+2018-04-01,2018-04,ExtraTrees,Worst Case,All Categories,34057.11,30651.4,37462.82,0.9
+2018-04-01,2018-04,ExtraTrees,Worst Case,Technology,12430.85,11187.77,13673.94,0.9
+2018-04-01,2018-04,ExtraTrees,Worst Case,Furniture,11000.45,9900.41,12100.5,0.9
+2018-04-01,2018-04,ExtraTrees,Worst Case,Office Supplies,10625.82,9563.24,11688.4,0.9
+2018-05-01,2018-05,ExtraTrees,Expected,All Categories,41400.35,37260.32,45540.39,0.9
+2018-05-01,2018-05,ExtraTrees,Expected,Technology,15111.13,13600.02,16622.24,0.9
+2018-05-01,2018-05,ExtraTrees,Expected,Furniture,13372.31,12035.08,14709.54,0.9
+2018-05-01,2018-05,ExtraTrees,Expected,Office Supplies,12916.91,11625.22,14208.6,0.9
+2018-05-01,2018-05,ExtraTrees,Best Case,All Categories,47610.4,42849.36,52371.44,0.9
+2018-05-01,2018-05,ExtraTrees,Best Case,Technology,17377.8,15640.02,19115.58,0.9
+2018-05-01,2018-05,ExtraTrees,Best Case,Furniture,15378.16,13840.34,16915.98,0.9
+2018-05-01,2018-05,ExtraTrees,Best Case,Office Supplies,14854.44,13369.0,16339.88,0.9
+2018-05-01,2018-05,ExtraTrees,Worst Case,All Categories,35190.29,31671.26,38709.32,0.9
+2018-05-01,2018-05,ExtraTrees,Worst Case,Technology,12844.46,11560.01,14128.91,0.9
+2018-05-01,2018-05,ExtraTrees,Worst Case,Furniture,11366.46,10229.81,12503.11,0.9
+2018-05-01,2018-05,ExtraTrees,Worst Case,Office Supplies,10979.37,9881.43,12077.31,0.9
+2018-06-01,2018-06,ExtraTrees,Expected,All Categories,41777.02,37599.32,45954.72,0.9
+2018-06-01,2018-06,ExtraTrees,Expected,Technology,15248.61,13723.75,16773.47,0.9
+2018-06-01,2018-06,ExtraTrees,Expected,Furniture,13493.98,12144.58,14843.38,0.9
+2018-06-01,2018-06,ExtraTrees,Expected,Office Supplies,13034.43,11730.99,14337.87,0.9
+2018-06-01,2018-06,ExtraTrees,Best Case,All Categories,48043.57,43239.21,52847.93,0.9
+2018-06-01,2018-06,ExtraTrees,Best Case,Technology,17535.9,15782.31,19289.49,0.9
+2018-06-01,2018-06,ExtraTrees,Best Case,Furniture,15518.07,13966.26,17069.88,0.9
+2018-06-01,2018-06,ExtraTrees,Best Case,Office Supplies,14989.59,13490.63,16488.55,0.9
+2018-06-01,2018-06,ExtraTrees,Worst Case,All Categories,35510.47,31959.42,39061.52,0.9
+2018-06-01,2018-06,ExtraTrees,Worst Case,Technology,12961.32,11665.19,14257.45,0.9
+2018-06-01,2018-06,ExtraTrees,Worst Case,Furniture,11469.88,10322.89,12616.87,0.9
+2018-06-01,2018-06,ExtraTrees,Worst Case,Office Supplies,11079.27,9971.34,12187.2,0.9

@@ -1,0 +1,154 @@
+// ====================================================================
+// POWER BI ENTERPRISE DAX MEASURES LIBRARY
+// Retail BI & Predictive Analytics System
+// Designed for Star Schema (Fact_Sales, Dim_Date, Dim_Product, Dim_Customer, Fact_Forecasts)
+// ====================================================================
+
+// --------------------------------------------------------------------
+// SECTION 1: CORE REVENUE & MARGIN MEASURES
+// --------------------------------------------------------------------
+
+Total Sales = 
+SUM(fact_sales[Sales])
+
+Total Profit = 
+SUM(fact_sales[Profit])
+
+Profit Margin % = 
+DIVIDE([Total Profit], [Total Sales], 0)
+
+Total Units Sold = 
+SUM(fact_sales[Quantity])
+
+Total Orders = 
+DISTINCTCOUNT(fact_sales[OrderID])
+
+Active Customers = 
+DISTINCTCOUNT(fact_sales[CustomerID])
+
+Average Order Value (AOV) = 
+DIVIDE([Total Sales], [Total Orders], 0)
+
+Average Discount Rate = 
+AVERAGE(fact_sales[Discount])
+
+Total Gross Sales Before Discount = 
+SUMX(
+    fact_sales,
+    DIVIDE(fact_sales[Sales], 1 - fact_sales[Discount], fact_sales[Sales])
+)
+
+Total Discount Given = 
+[Total Gross Sales Before Discount] - [Total Sales]
+
+
+// --------------------------------------------------------------------
+// SECTION 2: TIME INTELLIGENCE & COMPARISONS
+// --------------------------------------------------------------------
+
+Sales Last Year (LY) = 
+CALCULATE(
+    [Total Sales],
+    SAMEPERIODLASTYEAR(dim_date[Date])
+)
+
+Sales YoY Variance = 
+[Total Sales] - [Sales Last Year (LY)]
+
+Sales YoY Growth % = 
+DIVIDE(
+    [Sales YoY Variance],
+    [Sales Last Year (LY)],
+    BLANK()
+)
+
+Profit Last Year (LY) = 
+CALCULATE(
+    [Total Profit],
+    SAMEPERIODLASTYEAR(dim_date[Date])
+)
+
+Profit YoY Growth % = 
+DIVIDE(
+    [Total Profit] - [Profit Last Year (LY)],
+    [Profit Last Year (LY)],
+    BLANK()
+)
+
+Sales YTD = 
+TOTALYTD(
+    [Total Sales],
+    dim_date[Date]
+)
+
+Sales 3-Month Moving Average = 
+AVERAGEX(
+    DATESINPERIOD(dim_date[Date], LASTDATE(dim_date[Date]), -3, MONTH),
+    [Total Sales]
+)
+
+
+// --------------------------------------------------------------------
+// SECTION 3: PREDICTIVE FORECASTING & SCENARIO MEASURES
+// (Architecture aligned with accoTOOL & Amazon Demand Planning)
+// --------------------------------------------------------------------
+
+Expected Forecast = 
+CALCULATE(
+    SUM(fact_forecasts[PredictedSales]),
+    fact_forecasts[Scenario] = "Expected"
+)
+
+Best Case Forecast (+15%) = 
+CALCULATE(
+    SUM(fact_forecasts[PredictedSales]),
+    fact_forecasts[Scenario] = "Best Case"
+)
+
+Worst Case Forecast (-15%) = 
+CALCULATE(
+    SUM(fact_forecasts[PredictedSales]),
+    fact_forecasts[Scenario] = "Worst Case"
+)
+
+Selected Scenario Forecast = 
+VAR CurrentScenario = SELECTEDVALUE(fact_forecasts[Scenario], "Expected")
+RETURN
+CALCULATE(
+    SUM(fact_forecasts[PredictedSales]),
+    fact_forecasts[Scenario] = CurrentScenario
+)
+
+Forecast vs Target Variance = 
+[Selected Scenario Forecast] - [Sales Last Year (LY)] * 1.08 // Assuming 8% stretch target
+
+Forecast Scenario Spread = 
+[Best Case Forecast (+15%)] - [Worst Case Forecast (-15%)]
+
+
+// --------------------------------------------------------------------
+// SECTION 4: FORECAST ACCURACY & VARIANCE TRACKING
+// --------------------------------------------------------------------
+
+Forecast Absolute Error = 
+IF(
+    NOT(ISBLANK([Total Sales])) && NOT(ISBLANK([Selected Scenario Forecast])),
+    ABS([Total Sales] - [Selected Scenario Forecast]),
+    BLANK()
+)
+
+Forecast Accuracy (MAPE %) = 
+IF(
+    NOT(ISBLANK([Total Sales])) && [Total Sales] > 0,
+    1 - DIVIDE([Forecast Absolute Error], [Total Sales], 0),
+    BLANK()
+)
+
+Run Rate Expected Annual = 
+VAR DaysElapsed = DATEDIFF(MIN(dim_date[Date]), MAX(dim_date[Date]), DAY) + 1
+RETURN
+IF(
+    DaysElapsed > 0,
+    DIVIDE([Total Sales], DaysElapsed, 0) * 365,
+    BLANK()
+)

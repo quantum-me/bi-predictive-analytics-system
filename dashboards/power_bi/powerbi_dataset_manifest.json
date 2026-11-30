@@ -1,0 +1,95 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/powerbi/datamodel/2020-01/schema.json",
+  "name": "Retail_Sales_Predictive_Analytics_Model",
+  "version": "1.0.0",
+  "description": "Star Schema and Predictive Forecasting Data Model for Retail and E-commerce Business Intelligence.",
+  "tables": [
+    {
+      "name": "fact_sales",
+      "source": "data/processed/fact_sales.csv",
+      "columns": [
+        {"name": "RowID", "dataType": "int64"},
+        {"name": "OrderID", "dataType": "string"},
+        {"name": "OrderDate", "dataType": "dateTime"},
+        {"name": "ShipDate", "dataType": "dateTime"},
+        {"name": "ShipMode", "dataType": "string"},
+        {"name": "CustomerID", "dataType": "string"},
+        {"name": "ProductID", "dataType": "string"},
+        {"name": "PostalCode", "dataType": "int64"},
+        {"name": "Sales", "dataType": "double"},
+        {"name": "Quantity", "dataType": "int64"},
+        {"name": "Discount", "dataType": "double"},
+        {"name": "Profit", "dataType": "double"},
+        {"name": "ShippingDurationDays", "dataType": "int64"},
+        {"name": "ProfitMargin", "dataType": "double"},
+        {"name": "UnitSellingPrice", "dataType": "double"},
+        {"name": "DiscountAmount", "dataType": "double"},
+        {"name": "DateKey", "dataType": "int64"}
+      ]
+    },
+    {
+      "name": "dim_date",
+      "source": "data/processed/dim_date.csv",
+      "isDateTable": true,
+      "columns": [
+        {"name": "DateKey", "dataType": "int64", "isKey": true},
+        {"name": "Date", "dataType": "dateTime"},
+        {"name": "Year", "dataType": "int64"},
+        {"name": "Quarter", "dataType": "int64"},
+        {"name": "QuarterName", "dataType": "string"},
+        {"name": "Month", "dataType": "int64"},
+        {"name": "MonthName", "dataType": "string"},
+        {"name": "YearMonth", "dataType": "string"},
+        {"name": "WeekOfYear", "dataType": "int64"},
+        {"name": "DayOfWeek", "dataType": "int64"},
+        {"name": "DayName", "dataType": "string"},
+        {"name": "IsWeekend", "dataType": "int64"}
+      ]
+    },
+    {
+      "name": "dim_products",
+      "source": "data/processed/dim_products.csv",
+      "columns": [
+        {"name": "ProductID", "dataType": "string", "isKey": true},
+        {"name": "ProductName", "dataType": "string"},
+        {"name": "Category", "dataType": "string"},
+        {"name": "SubCategory", "dataType": "string"}
+      ]
+    },
+    {
+      "name": "dim_customers",
+      "source": "data/processed/dim_customers.csv",
+      "columns": [
+        {"name": "CustomerID", "dataType": "string", "isKey": true},
+        {"name": "CustomerName", "dataType": "string"},
+        {"name": "Segment", "dataType": "string"}
+      ]
+    },
+    {
+      "name": "dim_geography",
+      "source": "data/processed/dim_geography.csv",
+      "columns": [
+        {"name": "PostalCode", "dataType": "int64"},
+        {"name": "City", "dataType": "string"},
+        {"name": "State", "dataType": "string"},
+        {"name": "Region", "dataType": "string"},
+        {"name": "Country", "dataType": "string"}
+      ]
+    },
+    {
+      "name": "fact_forecasts",
+      "source": "data/processed/sales_forecasts.csv",
+      "columns": [
+        {"name": "ForecastDate", "dataType": "dateTime"},
+        {"name": "YearMonth", "dataType": "string"},
+        {"name": "ModelName", "dataType": "string"},
+        {"name": "Scenario", "dataType": "string"},
+        {"name": "Category", "dataType": "string"},
+        {"name": "PredictedSales", "dataType": "double"},
+        {"name": "LowerBoundSales", "dataType": "double"},
+        {"name": "UpperBoundSales", "dataType": "double"},
+        {"name": "ConfidenceInterval", "dataType": "double"}
+      ]
+    }
+  ]
+}
