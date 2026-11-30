@@ -76,7 +76,7 @@ You can connect Power BI to the project using either of the two methods below:
 ```python
 import sqlite3
 import pandas as pd
-conn = sqlite3.connect(r"C:\Users\Pushmitha\.gemini\antigravity\scratch\bi-predictive-analytics-system\database\retail_bi.db")
+conn = sqlite3.connect(r"C:\Users\Pushmitha\.gemini\antigravity\scratch\Business-Intelligence-Predictive-Analytics-System\database\retail_bi.db")
 fact_sales = pd.read_sql_query("SELECT * FROM fact_sales", conn)
 dim_date = pd.read_sql_query("SELECT * FROM dim_date", conn)
 dim_product = pd.read_sql_query("SELECT * FROM dim_product", conn)

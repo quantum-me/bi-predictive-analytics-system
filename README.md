@@ -87,7 +87,7 @@ Inspired by modern enterprise forecasting and writeback architectures (such as [
 ## 📁 Repository Structure
 
 ```
-bi-predictive-analytics-system/
+Business-Intelligence-Predictive-Analytics-System/
 ├── README.md                              # Comprehensive system documentation
 ├── requirements.txt                       # Python dependencies
 ├── run_pipeline.py                        # Single-command end-to-end execution runner
@@ -150,8 +150,8 @@ bi-predictive-analytics-system/
 
 ### 1. Clone & Install Dependencies
 ```bash
-git clone https://github.com/quantum-me/bi-predictive-analytics-system.git
-cd bi-predictive-analytics-system
+git clone https://github.com/quantum-me/Business-Intelligence-Predictive-Analytics-System.git
+cd Business-Intelligence-Predictive-Analytics-System
 python -m pip install -r requirements.txt
 ```
 
